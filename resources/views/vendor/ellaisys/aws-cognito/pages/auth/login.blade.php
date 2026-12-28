@@ -1,0 +1,37 @@
+@extends(config('cognito.views.layout'))
+
+@section('content')
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">{{ __('Login') }}</div>
+
+                <div class="card-body">
+                    <x-cognito::common.alert />
+
+                    @php
+                        $step = request()->route('step');
+                    @endphp
+
+                    @switch($step)
+                        @case('options')
+                            <x-cognito::forms.auth.options-form />
+                            @break
+                        @case('challenge')
+                            <x-cognito::forms.auth.challenge-form />
+                            @break
+                        @case('password')
+                            <x-cognito::forms.auth.pwd-form />
+                            @break
+                        @case('username')
+                        @default
+                            <x-cognito::forms.auth.username-form />
+                            @break
+                    @endswitch
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
